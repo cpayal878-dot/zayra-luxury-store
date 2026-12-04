@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAYRA by Payal Chauhan — Luxury Fashion, Beauty &amp; Complete Outfits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Top Privilege Bar -->
+  <div class="top-marquee">
+    <span>ZAYRA HOUSE OF FASHION &amp; BEAUTY • FOUNDED BY PAYAL CHAUHAN • LUXURY &amp; MEDIUM RANGE • READY MEN'S &amp; WOMEN'S OUTFITS</span>
+  </div>
+
+  <!-- Main Header: Logo, Search Bar, Cart, Login -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand-logo" onclick="navigateTo('home'); return false;">
+        <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" stroke="url(#goldGrad)" stroke-width="1.4" fill="rgba(212,175,55,0.06)"/>
+          <path d="M13 13.5H27L13 26.5H27" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="40" y2="40">
+              <stop offset="0%" stop-color="#F3E5AB"/>
+              <stop offset="50%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#9A7B2C"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">ZAYRA</span>
+          <span class="brand-sub">BY PAYAL CHAUHAN</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <button class="nav-link active" data-view="home" onclick="navigateTo('home')">Home</button>
+        <button class="nav-link" data-view="products" onclick="navigateTo('products')">Products</button>
+        <button class="nav-link" onclick="goToProductsCategory('Complete Outfits')">Outfits</button>
+        <button class="nav-link" data-view="orders" onclick="navigateTo('orders')">Track Orders</button>
+        <button class="nav-link hidden" id="navAdminBtn" data-view="admin" onclick="navigateTo('admin')">Admin Panel</button>
+      </nav>
+
+      <div class="nav-search">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="globalSearchInput" placeholder="Search outfits, heels, lipstick, perfume..." autocomplete="off" />
+        <button class="search-clear hidden" id="clearSearchBtn" title="Clear search">✕</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="notifBtn" title="Email & Phone Notifications" onclick="openModal('notifModal')">
+          <span>🔔</span>
+          <span class="badge-count hidden" id="notifBadge">0</span>
+        </button>
+
+        <button class="icon-btn cart-trigger" id="cartBtn" title="Shopping Bag" onclick="toggleCart(true)">
+          <span>🛍</span>
+          <span class="cart-label">Bag</span>
+          <span class="badge-count" id="cartBadge">0</span>
+        </button>
+
+        <button class="btn-gold-outline" id="authBtn" onclick="handleAuthButtonClick()">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
+  <main id="view-home" class="page-view active">
+    <!-- 3-Banner Slider -->
+    <section class="hero-slider" id="heroSlider">
+      <div class="slides-track" id="slidesTrack">
+        <article class="hero-slide active">
+          <img src="/images/banner-1.jpg" alt="ZAYRA Couture Fashion & Heels" class="slide-bg" />
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="eyebrow">CURATED BY PAYAL CHAUHAN • LUXURY &amp; MEDIUM EDITS</span>
+            <h1>Effortless Glamour.<br/>From Gown to Stiletto.</h1>
+            <p>Explore signature couture clothes, sculpted Italian heels, velvet makeup, and fine accessories crafted for both grand galas and everyday chic.</p>
+            <div class="slide-cta-row">
+              <button class="btn-gold" onclick="navigateTo('products')">Explore Collection</button>
+              <button class="btn-ghost" onclick="goToProductsCategory('Heels')">Shop Heels &amp; Bags</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-slide">
+          <img src="/images/banner-2.jpg" alt="ZAYRA Complete Ready Outfits for Men & Women" class="slide-bg" />
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="eyebrow">COMPLETE READY OUTFITS — MEN &amp; WOMEN</span>
+            <h1>Head-to-Toe Looks.<br/>Styled &amp; Ready.</h1>
+            <p>Skip the guesswork. Shop complete Men's &amp; Women's ensembles pairing tailored clothes, shoes, watches, handbags, makeup, and signature perfume.</p>
+            <div class="slide-cta-row">
+              <button class="btn-gold" onclick="goToProductsCategory('Complete Outfits')">Shop Complete Outfits</button>
+              <button class="btn-ghost" onclick="goToProductsGender('Men')">Men's Tailoring</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-slide">
+          <img src="/images/banner-perfume.jpg" alt="ZAYRA Perfumes & Luxury Beauty" class="slide-bg" />
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="eyebrow">HAUTE PARFUMERIE &amp; VELVET MAKEUP</span>
+            <h1>Scent, Silk &amp;<br/>Velvet Radiance.</h1>
+            <p>From Assam Oud extraits to rose-gold eyeshadow palettes and crimson matte lipsticks — discover both Luxury Premium and Medium-range favorites.</p>
+            <div class="slide-cta-row">
+              <button class="btn-gold" onclick="goToProductsCategory('Perfumes')">Shop Perfumes</button>
+              <button class="btn-ghost" onclick="goToProductsCategory('Makeup')">Shop Makeup</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <button class="slider-arrow prev" onclick="moveSlide(-1)" aria-label="Previous Banner">‹</button>
+      <button class="slider-arrow next" onclick="moveSlide(1)" aria-label="Next Banner">›</button>
+
+      <div class="slider-dots" id="sliderDots">
+        <button class="dot active" onclick="goToSlide(0)"></button>
+        <button class="dot" onclick="goToSlide(1)"></button>
+        <button class="dot" onclick="goToSlide(2)"></button>
+      </div>
+    </section>
+
+    <!-- Category Photo Showcase -->
+    <section class="container section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">CURATED DEPARTMENTS</span>
+          <h2>Shop by Category</h2>
+        </div>
+        <button class="text-link" onclick="navigateTo('products')">Full Catalog &amp; Sidebar Filters →</button>
+      </div>
+      <div class="category-photo-grid" id="homeCategoriesGrid"></div>
+    </section>
+
+    <!-- Complete Ready Outfits Section (Men & Women) -->
+    <section class="container section-block outfit-showcase-band">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">STYLED BY PAYAL CHAUHAN</span>
+          <h2>Ready Complete Outfits (Men &amp; Women)</h2>
+        </div>
+        <div class="inline-filter-tabs">
+          <button class="pill-tab active" data-outfit-gender="all" onclick="setOutfitGenderFilter('all')">All Looks</button>
+          <button class="pill-tab" data-outfit-gender="Women" onclick="setOutfitGenderFilter('Women')">Women</button>
+          <button class="pill-tab" data-outfit-gender="Men" onclick="setOutfitGenderFilter('Men')">Men</button>
+        </div>
+      </div>
+      <div class="outfits-grid" id="homeOutfitsGrid"></div>
+    </section>
+
+    <!-- Products in Rows (Homepage) -->
+    <section class="container section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">LUXURY PREMIUM &amp; MEDIUM RANGE</span>
+          <h2>The ZAYRA Collection</h2>
+        </div>
+        <div class="inline-filter-tabs" id="homeCategoryTabs"></div>
+      </div>
+      <div class="products-grid" id="homeProductsGrid"></div>
+      <div class="center-cta">
+        <button class="btn-gold-outline lg" onclick="navigateTo('products')">Open Full Catalog with Gender &amp; Price Tier Filters →</button>
+      </div>
+    </section>
+
+    <!-- Owner Signature Band -->
+    <section class="container owner-band">
+      <div class="owner-card">
+        <div class="owner-monogram">PC</div>
+        <div>
+          <span class="eyebrow">HOUSE OWNER &amp; CREATIVE DIRECTOR</span>
+          <h3>Payal Chauhan</h3>
+          <p>Founded with a vision to blend timeless Parisian &amp; Indian luxury with everyday attainable elegance — offering complete Men's &amp; Women's outfits, couture clothing, fine heels, beauty, accessories, and artisanal perfumes under one roof.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: PRODUCT PAGE (SIDEBAR + LOGO + FILTER) ==================== -->
+  <section id="view-products" class="page-view">
+    <div class="container products-page-header">
+      <div class="catalog-brand-lockup">
+        <svg class="brand-crest sm" viewBox="0 0 40 40" fill="none">
+          <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" stroke="#D4AF37" stroke-width="1.6"/>
+          <path d="M13 13.5H27L13 26.5H27" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="eyebrow">ZAYRA BY PAYAL CHAUHAN</span>
+          <h2>Luxury &amp; Medium Catalog</h2>
+        </div>
+      </div>
+      <div class="catalog-meta">
+        <span id="catalogCountLabel">0 pieces</span>
+        <select id="sortSelect" class="luxury-select">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="discount">Highest Discount</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="container catalog-layout">
+      <!-- Left Sidebar with Logo & Filters -->
+      <aside class="filter-sidebar">
+        <div class="sidebar-logo-card">
+          <span class="sidebar-crest">Z</span>
+          <div>
+            <strong>ZAYRA</strong>
+            <small>Owner: Payal Chauhan</small>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Search</h4>
+          <input type="text" id="sidebarSearchInput" class="luxury-input" placeholder="Gown, heels, lipstick..." />
+        </div>
+
+        <div class="filter-group">
+          <h4>Categories</h4>
+          <div id="sidebarCategoriesList" class="filter-options"></div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Collection For</h4>
+          <div class="filter-options">
+            <label class="radio-row"><input type="radio" name="genderFilter" value="all" checked /> All (Men &amp; Women)</label>
+            <label class="radio-row"><input type="radio" name="genderFilter" value="Women" /> Women</label>
+            <label class="radio-row"><input type="radio" name="genderFilter" value="Men" /> Men</label>
+            <label class="radio-row"><input type="radio" name="genderFilter" value="Unisex" /> Unisex</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Price Tier</h4>
+          <div class="filter-options">
+            <label class="radio-row"><input type="radio" name="tierFilter" value="all" checked /> All Price Tiers</label>
+            <label class="radio-row"><input type="radio" name="tierFilter" value="Medium" /> Medium Range (Accessible)</label>
+            <label class="radio-row"><input type="radio" name="tierFilter" value="Luxury" /> Luxury Premium</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Price Range (₹)</h4>
+          <div class="price-inputs-row">
+            <input type="number" id="minPriceInput" class="luxury-input" placeholder="Min ₹" />
+            <span>—</span>
+            <input type="number" id="maxPriceInput" class="luxury-input" placeholder="Max ₹" />
+          </div>
+          <div class="quick-price-chips">
+            <button class="chip" onclick="applyPricePreset(0, 7000)">Under ₹7k</button>
+            <button class="chip" onclick="applyPricePreset(7000, 20000)">₹7k – ₹20k</button>
+            <button class="chip" onclick="applyPricePreset(20000, '')">₹20k+</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h4>Discount Offer</h4>
+          <div class="filter-options">
+            <label class="radio-row"><input type="radio" name="discFilter" value="" checked /> All Pieces</label>
+            <label class="radio-row"><input type="radio" name="discFilter" value="10" /> 10% Off &amp; Above</label>
+            <label class="radio-row"><input type="radio" name="discFilter" value="15" /> 15% Off &amp; Above</label>
+            <label class="radio-row"><input type="radio" name="discFilter" value="20" /> 20% Off &amp; Above</label>
+          </div>
+        </div>
+
+        <button class="btn-ghost full" onclick="resetFilters()">Reset All Filters</button>
+      </aside>
+
+      <!-- Filtered Product Rows -->
+      <div class="catalog-main">
+        <div class="products-grid three-col" id="catalogProductsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: ORDER TRACKING ==================== -->
+  <section id="view-orders" class="page-view">
+    <div class="container section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">WHITE-GLOVE LOGISTICS</span>
+          <h2>Live Order Tracking</h2>
+        </div>
+        <button class="btn-gold-outline" onclick="loadMyOrders()">Refresh Status</button>
+      </div>
+      <div id="ordersContainer" class="orders-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: ADMIN PANEL ==================== -->
+  <section id="view-admin" class="page-view">
+    <div class="container section-block">
+      <div class="admin-header-bar">
+        <div>
+          <span class="eyebrow">OWNER CONSOLE • PAYAL CHAUHAN</span>
+          <h2>ZAYRA Admin Panel</h2>
+        </div>
+        <div class="db-pill" id="dbStatusPill">Checking Database...</div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="sales" onclick="switchAdminTab('sales')">Sales &amp; Overview</button>
+        <button class="admin-tab" data-tab="categories" onclick="switchAdminTab('categories')">Category Management</button>
+        <button class="admin-tab" data-tab="products" onclick="switchAdminTab('products')">Products &amp; Bulk Excel</button>
+        <button class="admin-tab" data-tab="orders" onclick="switchAdminTab('orders')">Orders &amp; Stage Update</button>
+        <button class="admin-tab" data-tab="notifications" onclick="switchAdminTab('notifications')">Email / Phone Alerts</button>
+      </div>
+
+      <!-- TAB 1: SALES SECTION -->
+      <div class="admin-panel-tab active" id="admin-tab-sales">
+        <div class="kpi-grid" id="salesKpiGrid"></div>
+        <div class="sales-split-grid">
+          <div class="admin-card">
+            <h3>Revenue by Category</h3>
+            <div id="categorySalesChart" class="chart-bars"></div>
+          </div>
+          <div class="admin-card">
+            <h3>Order Fulfillment Funnel</h3>
+            <div id="stageFunnelChart" class="stage-funnel"></div>
+          </div>
+        </div>
+        <div class="admin-card mt-24">
+          <h3>Recent High-Value Sales</h3>
+          <div class="table-wrap" id="recentSalesTable"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CATEGORY MANAGEMENT -->
+      <div class="admin-panel-tab" id="admin-tab-categories">
+        <div class="admin-two-col">
+          <div class="admin-card">
+            <h3>Add New Category</h3>
+            <p class="muted-text">Control storefront departments. Toggle categories active (✓) or hidden (✕) live.</p>
+            <form id="addCategoryForm" class="luxury-form">
+              <label>Category Name
+                <input type="text" id="newCatName" class="luxury-input" placeholder="e.g. Jewelry, Skincare, Clothes" required />
+              </label>
+              <label>Description
+                <input type="text" id="newCatDesc" class="luxury-input" placeholder="Short editorial tagline" />
+              </label>
+              <label>Category Photo Preset
+                <select id="newCatImage" class="luxury-select full">
+                  <option value="/images/prod-trench.jpg">Couture Clothes</option>
+                  <option value="/images/prod-outfit-women.jpg">Complete Outfits</option>
+                  <option value="/images/prod-lipstick.webp">Makeup &amp; Lipstick</option>
+                  <option value="/images/prod-heels-gold.webp">Heels &amp; Stilettos</option>
+                  <option value="/images/prod-bag-prada.webp">Bags &amp; Accessories</option>
+                  <option value="/images/prod-perfume-oud.jpg">Luxury Perfumes</option>
+                </select>
+              </label>
+              <button type="submit" class="btn-gold full">Create Category</button>
+            </form>
+          </div>
+          <div class="admin-card">
+            <h3>Active &amp; Inactive Categories (✓ / ✕)</h3>
+            <div id="adminCategoriesList" class="admin-cat-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PRODUCTS MANAGEMENT (SINGLE ADD/REMOVE + BULK EXCEL) -->
+      <div class="admin-panel-tab" id="admin-tab-products">
+        <div class="admin-two-col">
+          <div class="admin-card">
+            <h3>Add Single Product / Complete Outfit</h3>
+            <form id="addProductForm" class="luxury-form">
+              <label>Product / Outfit Name
+                <input type="text" id="prodName" class="luxury-input" placeholder="e.g. Rose Velvet Gown or Silk Lipstick" required />
+              </label>
+              <div class="form-row-3">
+                <label>Category
+                  <select id="prodCategory" class="luxury-select full" required></select>
+                </label>
+                <label>For
+                  <select id="prodGender" class="luxury-select full">
+                    <option value="Women">Women</option>
+                    <option value="Men">Men</option>
+                    <option value="Unisex">Unisex</option>
+                  </select>
+                </label>
+                <label>Price Tier
+                  <select id="prodTier" class="luxury-select full">
+                    <option value="Luxury">Luxury Premium</option>
+                    <option value="Medium">Medium Range</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-row-3">
+                <label>Actual Price (₹)
+                  <input type="number" id="prodActual" class="luxury-input" placeholder="5500" min="1" required />
+                </label>
+                <label>Discount (%)
+                  <input type="number" id="prodDiscount" class="luxury-input" value="15" min="0" max="95" required />
+                </label>
+                <label>Sale Price (Auto)
+                  <input type="text" id="prodSalePreview" class="luxury-input readonly" value="₹0" readonly />
+                </label>
+              </div>
+              <div class="form-row-3">
+                <label>Stock Qty
+                  <input type="number" id="prodStock" class="luxury-input" value="15" min="0" required />
+                </label>
+                <label>Visual Photo
+                  <select id="prodImage" class="luxury-select full">
+                    <option value="/images/prod-dress-gown.webp">Black Couture Gown</option>
+                    <option value="/images/prod-trench.jpg">Camel Trench Coat</option>
+                    <option value="/images/prod-suit-men.jpg">Men's Tailored Suit</option>
+                    <option value="/images/prod-blazer.jpg">Evening Wool Blazer</option>
+                    <option value="/images/prod-outfit-women.jpg">Women's Complete Outfit</option>
+                    <option value="/images/prod-outfit-men.jpg">Men's Complete Outfit</option>
+                    <option value="/images/prod-lipstick.webp">Velvet Red Lipstick</option>
+                    <option value="/images/prod-palette.webp">Eyeshadow Palette</option>
+                    <option value="/images/prod-powder.webp">Silk Setting Powder</option>
+                    <option value="/images/prod-heels-gold.webp">Gold Stiletto Heels</option>
+                    <option value="/images/prod-heels-ck.webp">Noir Court Heels</option>
+                    <option value="/images/prod-bag-prada.webp">Designer Handbag</option>
+                    <option value="/images/prod-watch.jpg">Gold Chrono Watch</option>
+                    <option value="/images/prod-sunglasses.jpg">Riviera Sunglasses</option>
+                    <option value="/images/prod-perfume-oud.jpg">Noir Oud Perfume</option>
+                    <option value="/images/prod-perfume-floral.jpg">Floral Eau de Parfum</option>
+                  </select>
+                </label>
+                <label>Badge Label
+                  <input type="text" id="prodBadge" class="luxury-input" value="ZAYRA Edit" />
+                </label>
+              </div>
+              <label>Included Outfit Pieces (Optional — comma separated for Complete Outfits)
+                <input type="text" id="prodOutfitItems" class="luxury-input" placeholder="e.g. Blazer, Silk Shirt, Heels, Lipstick, Perfume" />
+              </label>
+              <label>Description
+                <textarea id="prodDesc" class="luxury-input" rows="2" placeholder="Fabric, shade, notes, styling details..."></textarea>
+              </label>
+              <button type="submit" class="btn-gold full">Publish Product</button>
+            </form>
+          </div>
+
+          <!-- Bulk Excel Upload -->
+          <div class="admin-card">
+            <h3>Bulk Excel Upload (.xlsx / .csv)</h3>
+            <p class="muted-text">Upload an Excel sheet with columns: <code>name</code>, <code>category</code>, <code>gender</code>, <code>priceTier</code>, <code>actualPrice</code>, <code>discountPercent</code>, <code>stock</code>, <code>description</code>.</p>
+            <div class="excel-dropzone">
+              <div class="excel-icon">📊</div>
+              <p>Select your ZAYRA Excel Catalog Sheet</p>
+              <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" />
+              <div class="excel-btn-row">
+                <button type="button" class="btn-gold" onclick="uploadBulkExcel()">Upload &amp; Import Excel</button>
+                <a href="/api/products/excel-template" class="btn-ghost">Download Sample .xlsx</a>
+              </div>
+            </div>
+            <div id="excelUploadResult" class="status-banner hidden"></div>
+          </div>
+        </div>
+
+        <div class="admin-card mt-24">
+          <div class="card-head-inline">
+            <h3>All Products (Single Remove &amp; Pricing Overview)</h3>
+            <span class="muted-text" id="adminProdCount">0 items</span>
+          </div>
+          <div class="table-wrap" id="adminProductsTable"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ORDERS STAGE UPDATE -->
+      <div class="admin-panel-tab" id="admin-tab-orders">
+        <div class="admin-card">
+          <h3>Customer Orders — Admin Stage Control</h3>
+          <p class="muted-text">Updating an order stage automatically updates customer tracking and dispatches an Email + Phone notification.</p>
+          <div id="adminOrdersList" class="admin-orders-stack"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: NOTIFICATIONS LOG -->
+      <div class="admin-panel-tab" id="admin-tab-notifications">
+        <div class="admin-two-col">
+          <div class="admin-card">
+            <h3>Send VIP Notification (Email / Phone)</h3>
+            <form id="testNotifForm" class="luxury-form">
+              <label>Channel
+                <select id="notifChannel" class="luxury-select full">
+                  <option value="both">Email &amp; Phone (SMS)</option>
+                  <option value="email">Email Only</option>
+                  <option value="phone">Phone SMS Only</option>
+                </select>
+              </label>
+              <label>Recipient Email
+                <input type="email" id="notifEmail" class="luxury-input" value="customer@zayra.luxury" required />
+              </label>
+              <label>Recipient Phone
+                <input type="text" id="notifPhone" class="luxury-input" value="+91 98110 44556" required />
+              </label>
+              <label>Subject / Title
+                <input type="text" id="notifTitle" class="luxury-input" value="Private Sale Invitation — ZAYRA by Payal Chauhan" required />
+              </label>
+              <label>Message
+                <textarea id="notifMessage" class="luxury-input" rows="2">Unlock an extra 15% privilege on Complete Outfits, Heels &amp; Perfumes tonight.</textarea>
+              </label>
+              <button type="submit" class="btn-gold full">Dispatch Notification</button>
+            </form>
+          </div>
+          <div class="admin-card">
+            <h3>Dispatched Notification Audit Log</h3>
+            <div id="adminNotifLog" class="notif-feed"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE-OVER SHOPPING BAG ==================== -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>Your ZAYRA Bag</h3>
+      <button class="close-x" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot">
+      <div class="cart-summary-rows" id="cartSummaryRows"></div>
+      <button class="btn-gold full" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ==================== MODALS ==================== -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-card">
+      <button class="close-x modal-close" onclick="closeModal('authModal')">✕</button>
+      <div class="modal-brand">ZAYRA</div>
+      <p class="muted-text center" style="margin-top:-8px;">Owned by Payal Chauhan</p>
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tabLoginBtn" onclick="switchAuthMode('login')">Sign In</button>
+        <button class="modal-tab" id="tabRegisterBtn" onclick="switchAuthMode('register')">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="luxury-form">
+        <label>Email Address
+          <input type="email" id="loginEmail" class="luxury-input" placeholder="you@domain.com" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" class="luxury-input" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="btn-gold full">Sign In &amp; Issue Token</button>
+        <div class="demo-fill-box">
+          <span>Quick Demo Login:</span>
+          <div class="demo-btn-row">
+            <button type="button" class="chip" onclick="fillDemoCreds('admin')">Owner (Payal)</button>
+            <button type="button" class="chip" onclick="fillDemoCreds('customer')">Customer</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="registerForm" class="luxury-form hidden">
+        <label>Full Name
+          <input type="text" id="regName" class="luxury-input" placeholder="Riya Sharma" required />
+        </label>
+        <label>Email (For Order Notifications)
+          <input type="email" id="regEmail" class="luxury-input" placeholder="riya@college.edu" required />
+        </label>
+        <label>Phone Number (For SMS Alerts)
+          <input type="tel" id="regPhone" class="luxury-input" placeholder="+91 98765 43210" required />
+        </label>
+        <label>Password
+          <input type="password" id="regPassword" class="luxury-input" placeholder="Create password" required />
+        </label>
+        <button type="submit" class="btn-gold full">Register &amp; Activate Token</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="productModal">
+    <div class="modal-card wide" id="productModalContent"></div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="checkoutModal">
+    <div class="modal-card">
+      <button class="close-x modal-close" onclick="closeModal('checkoutModal')">✕</button>
+      <div class="modal-brand">CONCIERGE CHECKOUT</div>
+      <p class="muted-text center">Email &amp; Phone notifications are dispatched automatically at every delivery stage.</p>
+      <form id="checkoutForm" class="luxury-form">
+        <label>Full Name
+          <input type="text" id="chkName" class="luxury-input" required />
+        </label>
+        <div class="form-row-2">
+          <label>Notification Email
+            <input type="email" id="chkEmail" class="luxury-input" required />
+          </label>
+          <label>Notification Phone
+            <input type="tel" id="chkPhone" class="luxury-input" required />
+          </label>
+        </div>
+        <label>Delivery Address
+          <textarea id="chkAddress" class="luxury-input" rows="2" placeholder="Apartment, Street, City, PIN" required></textarea>
+        </label>
+        <div id="checkoutTotalPreview" class="checkout-total-box"></div>
+        <button type="submit" class="btn-gold full">Confirm Luxury Order</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="notifModal">
+    <div class="modal-card">
+      <button class="close-x modal-close" onclick="closeModal('notifModal')">✕</button>
+      <div class="modal-brand">EMAIL &amp; PHONE NOTIFICATIONS</div>
+      <div id="notifModalList" class="notif-feed"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="luxury-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">ZAYRA</div>
+        <p><strong style="color:var(--gold-light);">Owner &amp; Founder: Payal Chauhan</strong></p>
+        <p>Luxury &amp; Medium-Range Fashion House — Clothes, Ready Men's &amp; Women's Outfits, Makeup, Heels, Accessories &amp; Perfumes.</p>
+      </div>
+      <div>
+        <h4>Departments</h4>
+        <a href="#" onclick="goToProductsCategory('Complete Outfits'); return false;">Complete Outfits</a>
+        <a href="#" onclick="goToProductsCategory('Clothes'); return false;">Couture Clothes</a>
+        <a href="#" onclick="goToProductsCategory('Makeup'); return false;">Velvet Makeup</a>
+        <a href="#" onclick="goToProductsCategory('Heels'); return false;">Italian Heels</a>
+        <a href="#" onclick="goToProductsCategory('Accessories'); return false;">Accessories</a>
+        <a href="#" onclick="goToProductsCategory('Perfumes'); return false;">Haute Perfumes</a>
+      </div>
+      <div>
+        <h4>Concierge</h4>
+        <a href="#" onclick="navigateTo('orders'); return false;">Track Your Order</a>
+        <a href="#" onclick="openModal('notifModal'); return false;">Email &amp; SMS Alerts</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 ZAYRA by Payal Chauhan — All Rights Reserved</div>
+  </footer>
+
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
