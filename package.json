@@ -4,6 +4,7 @@
   "description": "VELORIS — Bespoke Luxury iPhone Atelier & Parisian Couture Storefront",
   "main": "server.js",
   "scripts": {
+    "build:preview": "node scripts/build-preview.js",
     "start": "node server.js"
   },
   "keywords": [

@@ -513,16 +513,6 @@ function switchAuthMode(mode) {
   document.getElementById('registerForm').classList.toggle('hidden', isLogin);
 }
 
-function fillDemoCreds(role) {
-  if (role === 'admin') {
-    document.getElementById('loginEmail').value = 'payal@zayra.luxury';
-    document.getElementById('loginPassword').value = 'Admin@123';
-  } else {
-    document.getElementById('loginEmail').value = 'customer@zayra.luxury';
-    document.getElementById('loginPassword').value = 'User@123';
-  }
-}
-
 function storeSession(data) {
   state.token = data.token;
   state.user = data.user;

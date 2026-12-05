@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover ZAYRA by Payal Chauhan: curated luxury fashion, beauty, and complete outfits." />
+  <meta name="robots" content="index,follow" />
+  <title>ZAYRA by Payal Chauhan — Luxury Fashion &amp; Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .preview-notice { padding: 10px 18px; text-align: center; color: var(--gold-light); background: #17140f; border-bottom: 1px solid var(--border-soft); font-size: 12px; letter-spacing: .04em; }
+    .preview-cart-note { margin: 12px 0 0; text-align: center; font-size: 12px; }
+    .product-thumb, .outfit-photo, .prod-title, .footer-link { border: 0; padding: 0; color: inherit; font: inherit; text-align: inherit; cursor: pointer; background: transparent; }
+    .cat-photo-card { border: 1px solid var(--border); background: #0e0e12; width: 100%; text-align: left; }
+    .product-thumb, .outfit-photo, .prod-title { display: block; width: 100%; }
+    .cat-photo-overlay .category-title { font-family: var(--font-serif); font-size: 28px; color: var(--gold-light); line-height: 1.1; }
+    .cat-photo-overlay .category-description { display: block; font-size: 12px; color: #dbd5ca; margin-top: 4px; }
+    .footer-link { display: block; margin: 7px 0; background: transparent; text-decoration: underline; text-decoration-color: var(--gold); }
+    .preview-outfit-list { margin: 12px 0; padding: 12px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 10px; }
+    .preview-outfit-list strong { color: var(--gold); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+    button:disabled { cursor: not-allowed; opacity: .58; }
+  </style>
+</head>
+<body>
+  <div class="top-marquee">
+    <span>ZAYRA HOUSE OF FASHION &amp; BEAUTY • FOUNDED BY PAYAL CHAUHAN • LUXURY &amp; MEDIUM RANGE • READY MEN'S &amp; WOMEN'S OUTFITS</span>
+  </div>
+  <div class="preview-notice" role="status">Public preview — browse the collection and add pieces to a local bag. Account access and order placement are unavailable.</div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand-logo" onclick="navigateTo('home'); return false;" aria-label="ZAYRA home">
+        <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <polygon points="20,2 37,11 37,29 20,38 3,29 3,11" stroke="url(#goldGrad)" stroke-width="1.4" fill="rgba(212,175,55,0.06)"/>
+          <path d="M13 13.5H27L13 26.5H27" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="goldGrad" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#F3E5AB"/><stop offset="50%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#9A7B2C"/></linearGradient></defs>
+        </svg>
+        <div class="brand-text"><span class="brand-name">ZAYRA</span><span class="brand-sub">BY PAYAL CHAUHAN</span></div>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home" onclick="navigateTo('home')">Home</button>
+        <button class="nav-link" data-view="products" onclick="navigateTo('products')">Products</button>
+        <button class="nav-link" onclick="goToProductsCategory('Complete Outfits')">Outfits</button>
+      </nav>
+      <div class="nav-search">
+        <span class="search-icon">⌕</span>
+        <input type="search" id="globalSearchInput" placeholder="Search outfits, heels, lipstick, perfume..." autocomplete="off" />
+        <button class="search-clear hidden" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn cart-trigger" id="cartBtn" title="Preview bag" onclick="toggleCart(true)">
+          <span>🛍</span><span class="cart-label">Bag</span><span class="badge-count" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-home" class="page-view active">
+    <section class="hero-slider" id="heroSlider">
+      <div class="slides-track">
+        <article class="hero-slide active">
+          <img src="/images/banner-1.jpg" alt="ZAYRA couture fashion and heels" class="slide-bg" />
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="eyebrow">CURATED BY PAYAL CHAUHAN • LUXURY &amp; MEDIUM EDITS</span>
+            <h1>Effortless Glamour.<br />From Gown to Stiletto.</h1>
+            <p>Explore signature couture clothes, sculpted Italian heels, velvet makeup, and fine accessories crafted for grand galas and everyday chic.</p>
+            <div class="slide-cta-row"><button class="btn-gold" onclick="navigateTo('products')">Explore Collection</button><button class="btn-ghost" onclick="goToProductsCategory('Heels')">Shop Heels &amp; Bags</button></div>
+          </div>
+        </article>
+        <article class="hero-slide">
+          <img src="/images/banner-2.jpg" alt="ZAYRA complete outfits for men and women" class="slide-bg" />
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="eyebrow">COMPLETE READY OUTFITS — MEN &amp; WOMEN</span>
+            <h1>Head-to-Toe Looks.<br />Styled &amp; Ready.</h1>
+            <p>Discover complete ensembles pairing tailored clothes, shoes, watches, handbags, makeup, and signature perfume.</p>
+            <div class="slide-cta-row"><button class="btn-gold" onclick="goToProductsCategory('Complete Outfits')">Shop Complete Outfits</button><button class="btn-ghost" onclick="goToProductsGender('Men')">Men's Tailoring</button></div>
+          </div>
+        </article>
+        <article class="hero-slide">
+          <img src="/images/banner-perfume.jpg" alt="ZAYRA perfumes and luxury beauty" class="slide-bg" />
+          <div class="slide-overlay"></div>
+          <div class="slide-content">
+            <span class="eyebrow">HAUTE PARFUMERIE &amp; VELVET MAKEUP</span>
+            <h1>Scent, Silk &amp;<br />Velvet Radiance.</h1>
+            <p>From Assam Oud extraits to rose-gold eyeshadow palettes and crimson matte lipsticks — discover luxury and medium-range favorites.</p>
+            <div class="slide-cta-row"><button class="btn-gold" onclick="goToProductsCategory('Perfumes')">Shop Perfumes</button><button class="btn-ghost" onclick="goToProductsCategory('Makeup')">Shop Makeup</button></div>
+          </div>
+        </article>
+      </div>
+      <button class="slider-arrow prev" onclick="moveSlide(-1)" aria-label="Previous banner">‹</button>
+      <button class="slider-arrow next" onclick="moveSlide(1)" aria-label="Next banner">›</button>
+      <div class="slider-dots" id="sliderDots"><button class="dot active" data-slide="0" aria-label="Banner 1"></button><button class="dot" data-slide="1" aria-label="Banner 2"></button><button class="dot" data-slide="2" aria-label="Banner 3"></button></div>
+    </section>
+
+    <section class="container section-block">
+      <div class="section-head"><div><span class="eyebrow">CURATED DEPARTMENTS</span><h2>Shop by Category</h2></div><button class="text-link" onclick="navigateTo('products')">Explore the Collection →</button></div>
+      <div class="category-photo-grid" id="homeCategoriesGrid"></div>
+    </section>
+    <section class="container section-block outfit-showcase-band">
+      <div class="section-head"><div><span class="eyebrow">STYLED BY PAYAL CHAUHAN</span><h2>Ready Complete Outfits (Men &amp; Women)</h2></div>
+        <div class="inline-filter-tabs"><button class="pill-tab active" data-outfit-gender="all">All Looks</button><button class="pill-tab" data-outfit-gender="Women">Women</button><button class="pill-tab" data-outfit-gender="Men">Men</button></div>
+      </div>
+      <div class="outfits-grid" id="homeOutfitsGrid"></div>
+    </section>
+    <section class="container section-block">
+      <div class="section-head"><div><span class="eyebrow">LUXURY PREMIUM &amp; MEDIUM RANGE</span><h2>The ZAYRA Collection</h2></div><div class="inline-filter-tabs" id="homeCategoryTabs"></div></div>
+      <div class="products-grid" id="homeProductsGrid"></div>
+      <div class="center-cta"><button class="btn-gold-outline lg" onclick="navigateTo('products')">Explore Filters &amp; Full Collection →</button></div>
+    </section>
+    <section class="container owner-band"><div class="owner-card"><div class="owner-monogram">PC</div><div><span class="eyebrow">HOUSE OWNER &amp; CREATIVE DIRECTOR</span><h3>Payal Chauhan</h3><p>Founded with a vision to blend timeless Parisian and Indian luxury with everyday attainable elegance — offering complete outfits, couture clothing, fine heels, beauty, accessories, and artisanal perfumes under one roof.</p></div></div></section>
+  </main>
+
+  <section id="view-products" class="page-view">
+    <div class="container products-page-header">
+      <div class="catalog-brand-lockup"><svg class="brand-crest sm" viewBox="0 0 40 40" fill="none" aria-hidden="true"><polygon points="20,2 37,11 37,29 20,38 3,29 3,11" stroke="#D4AF37" stroke-width="1.6"/><path d="M13 13.5H27L13 26.5H27" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span class="eyebrow">ZAYRA BY PAYAL CHAUHAN</span><h2>Luxury &amp; Medium Catalog</h2></div></div>
+      <div class="catalog-meta"><span id="catalogCountLabel">Loading collection…</span><select id="sortSelect" class="luxury-select"><option value="featured">Sort: Featured</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="discount">Highest Discount</option></select></div>
+    </div>
+    <div class="container catalog-layout">
+      <aside class="filter-sidebar">
+        <div class="sidebar-logo-card"><span class="sidebar-crest">Z</span><div><strong>ZAYRA</strong><small>By Payal Chauhan</small></div></div>
+        <div class="filter-group"><h4>Search</h4><input type="search" id="sidebarSearchInput" class="luxury-input" placeholder="Gown, heels, lipstick..." /></div>
+        <div class="filter-group"><h4>Categories</h4><div id="sidebarCategoriesList" class="filter-options"></div></div>
+        <div class="filter-group"><h4>Collection For</h4><div class="filter-options">
+          <label class="radio-row"><input type="radio" name="genderFilter" value="all" checked /> All</label><label class="radio-row"><input type="radio" name="genderFilter" value="Women" /> Women</label><label class="radio-row"><input type="radio" name="genderFilter" value="Men" /> Men</label><label class="radio-row"><input type="radio" name="genderFilter" value="Unisex" /> Unisex</label>
+        </div></div>
+        <div class="filter-group"><h4>Price Tier</h4><div class="filter-options">
+          <label class="radio-row"><input type="radio" name="tierFilter" value="all" checked /> All Price Tiers</label><label class="radio-row"><input type="radio" name="tierFilter" value="Medium" /> Medium Range</label><label class="radio-row"><input type="radio" name="tierFilter" value="Luxury" /> Luxury Premium</label>
+        </div></div>
+        <div class="filter-group"><h4>Price Range (₹)</h4><div class="price-inputs-row"><input type="number" id="minPriceInput" class="luxury-input" placeholder="Min ₹" /><span>—</span><input type="number" id="maxPriceInput" class="luxury-input" placeholder="Max ₹" /></div>
+          <div class="quick-price-chips"><button class="chip" data-price-min="0" data-price-max="7000">Under ₹7k</button><button class="chip" data-price-min="7000" data-price-max="20000">₹7k – ₹20k</button><button class="chip" data-price-min="20000" data-price-max="">₹20k+</button></div>
+        </div>
+        <div class="filter-group"><h4>Discount Offer</h4><div class="filter-options">
+          <label class="radio-row"><input type="radio" name="discFilter" value="0" checked /> All Pieces</label><label class="radio-row"><input type="radio" name="discFilter" value="10" /> 10% Off &amp; Above</label><label class="radio-row"><input type="radio" name="discFilter" value="15" /> 15% Off &amp; Above</label><label class="radio-row"><input type="radio" name="discFilter" value="20" /> 20% Off &amp; Above</label>
+        </div></div>
+        <button class="btn-ghost full" id="resetFiltersBtn">Reset All Filters</button>
+      </aside>
+      <div class="catalog-main"><div class="products-grid three-col" id="catalogProductsGrid"></div></div>
+    </div>
+  </section>
+
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Preview bag">
+    <div class="drawer-head"><h3>Your ZAYRA Bag</h3><button class="close-x" id="closeCartBtn" aria-label="Close bag">✕</button></div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot"><div class="cart-summary-rows" id="cartSummaryRows"></div><button class="btn-gold full" disabled aria-disabled="true">Checkout unavailable in preview</button><p class="muted-text preview-cart-note">Your bag is saved only in this browser. No order will be placed.</p></div>
+  </aside>
+
+  <div class="modal-backdrop hidden" id="productModal"><div class="modal-card wide" id="productModalContent"></div></div>
+
+  <footer class="luxury-footer">
+    <div class="container footer-grid">
+      <div><div class="footer-brand">ZAYRA</div><p><strong style="color:var(--gold-light);">Owner &amp; Founder: Payal Chauhan</strong></p><p>Luxury &amp; Medium-Range Fashion House — Clothes, Ready Outfits, Makeup, Heels, Accessories &amp; Perfumes.</p></div>
+      <div><h4>Departments</h4><button class="footer-link" data-footer-category="Complete Outfits">Complete Outfits</button><button class="footer-link" data-footer-category="Clothes">Couture Clothes</button><button class="footer-link" data-footer-category="Makeup">Velvet Makeup</button><button class="footer-link" data-footer-category="Heels">Italian Heels</button><button class="footer-link" data-footer-category="Accessories">Accessories</button><button class="footer-link" data-footer-category="Perfumes">Haute Perfumes</button></div>
+      <div><h4>Preview</h4><p>Browse the collection and save items to your local bag. Account and purchase services are not active in this preview.</p></div>
+    </div>
+    <div class="footer-bottom">© 2026 ZAYRA by Payal Chauhan — All Rights Reserved</div>
+  </footer>
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  <script src="/js/preview.js"></script>
+</body>
+</html>
