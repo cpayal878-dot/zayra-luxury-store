@@ -517,9 +517,14 @@ app.use((_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-db.initDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`ZAYRA by Payal Chauhan running on http://localhost:${PORT}`);
-    console.log(`Database Engine: ${db.getDbStatus().engine}`);
+db.initDB()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`ZAYRA by Payal Chauhan running on http://localhost:${PORT}`);
+      console.log(`Database Engine: ${db.getDbStatus().engine}`);
+    });
+  })
+  .catch(() => {
+    console.error('Database initialization failed; server will not start.');
+    process.exit(1);
   });
-});

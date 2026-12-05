@@ -37,26 +37,28 @@ function writeJsonDb(db) {
 
 async function seedInitialData() {
   const existingUsers = await users.count();
-  if (existingUsers === 0) {
-    const adminHash = await bcrypt.hash('Admin@123', 10);
-    const custHash = await bcrypt.hash('User@123', 10);
+  if (!(await users.hasAdmin())) {
+    const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+    const adminName = (process.env.ADMIN_NAME || '').trim();
+    const adminPassword = process.env.ADMIN_PASSWORD || '';
+    if (!adminEmail || !adminName || !adminPassword.trim()) {
+      throw new Error('ADMIN_EMAIL, ADMIN_NAME, and ADMIN_PASSWORD are required to create the initial admin account');
+    }
+    if (await users.findByEmail(adminEmail)) {
+      throw new Error('ADMIN_EMAIL is already assigned to an existing account; configure an unused ADMIN_EMAIL');
+    }
 
+    const adminHash = await bcrypt.hash(adminPassword, 10);
     await users.create({
-      name: 'Payal Chauhan (Owner)',
-      email: 'payal@zayra.luxury',
-      phone: '+91 98110 00001',
+      name: adminName,
+      email: adminEmail,
+      phone: '',
       passwordHash: adminHash,
       role: 'admin',
     });
+  }
 
-    const demoCustomer = await users.create({
-      name: 'Ananya Verma',
-      email: 'customer@zayra.luxury',
-      phone: '+91 98110 44556',
-      passwordHash: custHash,
-      role: 'customer',
-    });
-
+  if (existingUsers === 0) {
     const existingCats = await categories.count();
     if (existingCats === 0) {
       const seedCats = [
@@ -640,110 +642,36 @@ async function seedInitialData() {
       },
     ];
 
-    const createdProducts = [];
     for (const p of seedProducts) {
-      createdProducts.push(
-        await products.create({
-          ...p,
-          salePrice: computeSalePrice(p.actualPrice, p.discountPercent),
-        })
-      );
+      await products.create({
+        ...p,
+        salePrice: computeSalePrice(p.actualPrice, p.discountPercent),
+      });
     }
-
-    const p1 = createdProducts[0]; // Women's Royal Gala Complete Outfit
-    const p2 = createdProducts[8]; // Lipstick
-    const p3 = createdProducts[16]; // Oud Perfume
-
-    await orders.create({
-      orderNumber: 'ZYR-2026-1001',
-      userId: String(demoCustomer._id),
-      customerName: demoCustomer.name,
-      customerEmail: demoCustomer.email,
-      customerPhone: demoCustomer.phone,
-      shippingAddress: 'A-14, Greater Kailash Part II, New Delhi 110048',
-      items: [
-        {
-          productId: String(p1._id),
-          name: p1.name,
-          category: p1.category,
-          image: p1.image,
-          actualPrice: p1.actualPrice,
-          discountPercent: p1.discountPercent,
-          salePrice: p1.salePrice,
-          quantity: 1,
-        },
-      ],
-      totalActual: p1.actualPrice,
-      totalSale: p1.salePrice,
-      stage: 'Shipped',
-      stageHistory: [
-        { stage: 'Placed', note: 'Order received by ZAYRA Concierge', updatedAt: new Date(Date.now() - 172800000).toISOString() },
-        { stage: 'Confirmed', note: 'Curated & verified by Payal Chauhan Atelier', updatedAt: new Date(Date.now() - 129600000).toISOString() },
-        { stage: 'Packed', note: 'Packed in signature ZAYRA ivory & gold gift trunk', updatedAt: new Date(Date.now() - 86400000).toISOString() },
-        { stage: 'Shipped', note: 'Dispatched via White-Glove Express Courier', updatedAt: new Date(Date.now() - 21600000).toISOString() },
-      ],
-    });
-
-    await orders.create({
-      orderNumber: 'ZYR-2026-1002',
-      userId: String(demoCustomer._id),
-      customerName: demoCustomer.name,
-      customerEmail: demoCustomer.email,
-      customerPhone: demoCustomer.phone,
-      shippingAddress: 'A-14, Greater Kailash Part II, New Delhi 110048',
-      items: [
-        {
-          productId: String(p2._id),
-          name: p2.name,
-          category: p2.category,
-          image: p2.image,
-          actualPrice: p2.actualPrice,
-          discountPercent: p2.discountPercent,
-          salePrice: p2.salePrice,
-          quantity: 1,
-        },
-        {
-          productId: String(p3._id),
-          name: p3.name,
-          category: p3.category,
-          image: p3.image,
-          actualPrice: p3.actualPrice,
-          discountPercent: p3.discountPercent,
-          salePrice: p3.salePrice,
-          quantity: 1,
-        },
-      ],
-      totalActual: p2.actualPrice + p3.actualPrice,
-      totalSale: p2.salePrice + p3.salePrice,
-      stage: 'Confirmed',
-      stageHistory: [
-        { stage: 'Placed', note: 'Order received by ZAYRA Concierge', updatedAt: new Date(Date.now() - 43200000).toISOString() },
-        { stage: 'Confirmed', note: 'Beauty & fragrance inspection completed', updatedAt: new Date(Date.now() - 14400000).toISOString() },
-      ],
-    });
-
-    await notifications.create({
-      userId: String(demoCustomer._id),
-      channel: 'both',
-      recipientEmail: demoCustomer.email,
-      recipientPhone: demoCustomer.phone,
-      title: 'Order ZYR-2026-1001 Dispatched',
-      message: "Email & SMS sent: Your Women's Royal Gala Complete Outfit from ZAYRA (by Payal Chauhan) is now Shipped.",
-      read: false,
-    });
   }
 }
 
 async function initDB() {
   const uri = process.env.MONGO_URI;
-  if (uri) {
+  const isProduction = process.env.NODE_ENV === 'production';
+
+  if (!uri) {
+    useMongo = false;
+    if (isProduction) {
+      throw new Error('MONGO_URI is required in production');
+    }
+    console.warn('MONGO_URI is not set; using persistent JSON fallback for development.');
+  } else {
     try {
-      await mongoose.connect(uri, { serverSelectionTimeoutMS: 1500, connectTimeoutMS: 1500, family: 4 });
+      await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000, connectTimeoutMS: 10000, family: 4 });
       useMongo = true;
-      console.log('Connected to MongoDB:', uri);
+      console.log('Connected to MongoDB');
     } catch (_err) {
       useMongo = false;
-      console.log('MongoDB not reachable locally; using persistent JSON fallback (data/db.json). Set MONGO_URI in .env for MongoDB.');
+      if (isProduction) {
+        throw new Error('MongoDB connection failed in production; local JSON fallback is disabled');
+      }
+      console.warn('MongoDB unavailable; using local JSON fallback for development.');
     }
   }
   await seedInitialData();
@@ -760,6 +688,10 @@ const users = {
   async count() {
     if (useMongo) return Models.User.countDocuments();
     return readJsonDb().users.length;
+  },
+  async hasAdmin() {
+    if (useMongo) return Boolean(await Models.User.exists({ role: 'admin' }));
+    return readJsonDb().users.some((user) => user.role === 'admin');
   },
   async findByEmail(email) {
     const normalized = String(email).toLowerCase().trim();
