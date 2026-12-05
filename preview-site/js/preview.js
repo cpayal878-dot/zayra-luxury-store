@@ -6,7 +6,18 @@ const previewState = {
   outfitGender: 'all',
   filters: { category: 'all', gender: 'all', tier: 'all', search: '', min: '', max: '', discount: 0, sort: 'featured' },
   cart: [],
+  demoOrder: null,
+  trackingIndex: 0,
+  trackingTimer: null,
 };
+
+const trackingStages = [
+  { title: 'Order Confirmed', description: 'Your sample order has been confirmed.' },
+  { title: 'Packed', description: 'Your ZAYRA pieces have been carefully packed.' },
+  { title: 'Shipped', description: 'Your sample parcel has left the atelier.' },
+  { title: 'Out for Delivery', description: 'Your demo parcel is on its way today.' },
+  { title: 'Delivered', description: 'Your sample delivery is complete.' },
+];
 
 const money = (value) => '₹' + Number(value || 0).toLocaleString('en-IN');
 const byId = (id) => document.getElementById(id);
@@ -206,20 +217,164 @@ function addToBag(id) {
 function renderCart() {
   const count = previewState.cart.reduce((total, item) => total + item.quantity, 0);
   byId('cartBadge').textContent = count;
-  const entries = previewState.cart.map((item) => ({ ...item, product: previewState.products.find((product) => product._id === item.id) })).filter((item) => item.product);
+  const entries = getCartEntries();
+  byId('checkoutBtn').disabled = entries.length === 0;
   if (!entries.length) {
     byId('cartItemsContainer').innerHTML = '<p class="muted-text center" style="margin-top:40px;">Your ZAYRA Bag is empty.</p>';
     byId('cartSummaryRows').innerHTML = '';
     return;
   }
-  let total = 0;
   byId('cartItemsContainer').innerHTML = entries.map((entry) => {
-    total += entry.product.salePrice * entry.quantity;
     return `<div class="cart-item"><img src="${escapeHtml(safeImage(entry.product.image))}" alt="${escapeHtml(entry.product.name)}" />
       <div style="flex:1;"><strong>${escapeHtml(entry.product.name)}</strong><div class="price-row"><span class="sale-price">${money(entry.product.salePrice)}</span></div>
       <div class="qty-row"><button class="qty-btn" data-cart-id="${escapeHtml(entry.id)}" data-cart-delta="-1" aria-label="Remove one">−</button><span>${entry.quantity}</span><button class="qty-btn" data-cart-id="${escapeHtml(entry.id)}" data-cart-delta="1" aria-label="Add one">+</button></div></div></div>`;
   }).join('');
-  byId('cartSummaryRows').innerHTML = `<div class="summary-line"><span>Preview Total</span><strong>${money(total)}</strong></div>`;
+  byId('cartSummaryRows').innerHTML = `<div class="summary-line"><span>Preview Total</span><strong>${money(cartTotal(entries))}</strong></div>`;
+}
+
+function getCartEntries() {
+  return previewState.cart
+    .map((item) => ({ ...item, product: previewState.products.find((product) => product._id === item.id) }))
+    .filter((item) => item.product);
+}
+
+function cartTotal(entries) {
+  return entries.reduce((total, entry) => total + entry.product.salePrice * entry.quantity, 0);
+}
+
+function renderCheckoutSummary() {
+  const entries = getCartEntries();
+  byId('checkoutSummaryItems').innerHTML = entries.map((entry) => `
+    <div class="checkout-summary-item">
+      <span>${escapeHtml(entry.product.name)} × ${entry.quantity}</span>
+      <span>${money(entry.product.salePrice * entry.quantity)}</span>
+    </div>`).join('');
+  byId('checkoutTotal').textContent = money(cartTotal(entries));
+}
+
+function resetCheckoutDetails() {
+  byId('checkoutForm').querySelectorAll('input').forEach((input) => { input.value = ''; });
+}
+
+function openCheckout() {
+  if (!getCartEntries().length) return;
+  toggleCart(false);
+  resetCheckoutDetails();
+  byId('checkoutFormPanel').classList.remove('hidden');
+  byId('checkoutSuccess').classList.add('hidden');
+  renderCheckoutSummary();
+  byId('checkoutModal').classList.remove('hidden');
+  byId('checkoutModal').setAttribute('aria-hidden', 'false');
+  byId('checkoutForm').querySelector('input').focus();
+}
+
+function closeCheckout() {
+  resetCheckoutDetails();
+  byId('checkoutModal').classList.add('hidden');
+  byId('checkoutModal').setAttribute('aria-hidden', 'true');
+  byId('checkoutFormPanel').classList.remove('hidden');
+  byId('checkoutSuccess').classList.add('hidden');
+}
+
+function placeDemoOrder() {
+  const fields = Array.from(byId('checkoutForm').querySelectorAll('input'));
+  if (fields.some((field) => !field.reportValidity())) return;
+  const entries = getCartEntries();
+  if (!entries.length) {
+    closeCheckout();
+    showToast('Your preview bag is empty.');
+    return;
+  }
+
+  const orderId = `ZRY-DEMO-${Date.now().toString(36).slice(-5).toUpperCase()}-${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+  previewState.demoOrder = {
+    id: orderId,
+    items: entries.map((entry) => ({ id: entry.id, quantity: entry.quantity })),
+    total: cartTotal(entries),
+    date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+  };
+  byId('demoOrderId').textContent = orderId;
+  resetCheckoutDetails();
+  byId('checkoutFormPanel').classList.add('hidden');
+  byId('checkoutSuccess').classList.remove('hidden');
+  previewState.cart = [];
+  savePreviewCart();
+}
+
+function continueShopping() {
+  closeCheckout();
+  navigateTo('home');
+}
+
+function getSampleTrackingProduct() {
+  return previewState.products.find((product) => product.category === 'Complete Outfits') || previewState.products[0];
+}
+
+function renderDemoTracking() {
+  const sampleProduct = getSampleTrackingProduct();
+  if (!sampleProduct) return;
+  const order = previewState.demoOrder || {
+    id: 'ZRY-TRACK-DEMO-001',
+    items: [{ id: sampleProduct._id, quantity: 1 }],
+    total: sampleProduct.salePrice,
+    date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+  };
+  const entries = order.items
+    .map((item) => ({ ...item, product: previewState.products.find((product) => product._id === item.id) }))
+    .filter((item) => item.product);
+  const quantity = entries.reduce((count, entry) => count + entry.quantity, 0);
+
+  byId('trackingProductName').textContent = entries.map((entry) => entry.product.name).join(', ');
+  byId('trackingOrderId').textContent = order.id;
+  byId('trackingOrderDate').textContent = order.date;
+  byId('trackingQuantity').textContent = `${quantity} item${quantity === 1 ? '' : 's'}`;
+  byId('trackingTotal').textContent = money(order.total);
+  byId('trackingCurrentStatus').textContent = trackingStages[previewState.trackingIndex].title;
+  byId('trackingTimeline').innerHTML = trackingStages.map((stage, index) => {
+    const done = index < previewState.trackingIndex;
+    const current = index === previewState.trackingIndex;
+    const marker = done ? '✓' : current ? '•' : '';
+    const time = done ? 'Demo update complete' : current ? 'Current demo status' : 'Awaiting demo update';
+    return `<li class="tracking-step ${done ? 'done' : ''} ${current ? 'current' : ''}" ${current ? 'aria-current="step"' : ''}>
+      <span class="tracking-step-marker" aria-hidden="true">${marker}</span>
+      <span class="tracking-step-copy"><strong>${stage.title}</strong><small>${stage.description}</small></span>
+      <span class="tracking-step-time">${time}</span>
+    </li>`;
+  }).join('');
+  byId('advanceTrackingBtn').disabled = previewState.trackingIndex === trackingStages.length - 1;
+  byId('advanceTrackingBtn').textContent = previewState.trackingIndex === trackingStages.length - 1
+    ? 'Demo Delivered'
+    : 'Simulate Next Update';
+}
+
+function advanceDemoTracking() {
+  if (previewState.trackingIndex >= trackingStages.length - 1) {
+    if (previewState.trackingTimer) clearInterval(previewState.trackingTimer);
+    previewState.trackingTimer = null;
+    return;
+  }
+  previewState.trackingIndex += 1;
+  renderDemoTracking();
+  if (previewState.trackingIndex === trackingStages.length - 1 && previewState.trackingTimer) {
+    clearInterval(previewState.trackingTimer);
+    previewState.trackingTimer = null;
+  }
+}
+
+function openDemoTracking() {
+  previewState.trackingIndex = 0;
+  renderDemoTracking();
+  byId('trackingModal').classList.remove('hidden');
+  byId('trackingModal').setAttribute('aria-hidden', 'false');
+  if (previewState.trackingTimer) clearInterval(previewState.trackingTimer);
+  previewState.trackingTimer = setInterval(advanceDemoTracking, 5000);
+}
+
+function closeDemoTracking() {
+  if (previewState.trackingTimer) clearInterval(previewState.trackingTimer);
+  previewState.trackingTimer = null;
+  byId('trackingModal').classList.add('hidden');
+  byId('trackingModal').setAttribute('aria-hidden', 'true');
 }
 
 function changeBagQuantity(id, delta) {
@@ -293,10 +448,38 @@ function bindEvents() {
   });
 
   byId('cartBtn').addEventListener('click', () => toggleCart(true));
+  byId('trackDemoOrderBtn').addEventListener('click', openDemoTracking);
   byId('closeCartBtn').addEventListener('click', () => toggleCart(false));
   byId('cartBackdrop').addEventListener('click', () => toggleCart(false));
+  byId('checkoutBtn').addEventListener('click', openCheckout);
+  byId('closeCheckoutBtn').addEventListener('click', closeCheckout);
+  byId('returnToBagBtn').addEventListener('click', () => {
+    closeCheckout();
+    toggleCart(true);
+  });
+  byId('placeDemoOrderBtn').addEventListener('click', placeDemoOrder);
+  byId('trackPlacedDemoBtn').addEventListener('click', () => {
+    closeCheckout();
+    openDemoTracking();
+  });
+  byId('continueShoppingBtn').addEventListener('click', continueShopping);
+  byId('checkoutModal').addEventListener('click', (event) => {
+    if (event.target === byId('checkoutModal')) closeCheckout();
+  });
+  byId('closeTrackingBtn').addEventListener('click', closeDemoTracking);
+  byId('advanceTrackingBtn').addEventListener('click', advanceDemoTracking);
+  byId('trackingModal').addEventListener('click', (event) => {
+    if (event.target === byId('trackingModal')) closeDemoTracking();
+  });
   byId('productModal').addEventListener('click', (event) => { if (event.target === byId('productModal')) closeProductModal(); });
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closeProductModal(); toggleCart(false); } });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeProductModal();
+      toggleCart(false);
+      if (!byId('checkoutModal').classList.contains('hidden')) closeCheckout();
+      if (!byId('trackingModal').classList.contains('hidden')) closeDemoTracking();
+    }
+  });
 
   byId('globalSearchInput').addEventListener('input', () => {
     const hasText = Boolean(byId('globalSearchInput').value);

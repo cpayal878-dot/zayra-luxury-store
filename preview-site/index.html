@@ -21,14 +21,83 @@
     .footer-link { display: block; margin: 7px 0; background: transparent; text-decoration: underline; text-decoration-color: var(--gold); }
     .preview-outfit-list { margin: 12px 0; padding: 12px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 10px; }
     .preview-outfit-list strong { color: var(--gold); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+    .checkout-dialog { width: min(940px, 100%); max-height: calc(100vh - 36px); overflow-y: auto; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .checkout-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 24px 28px 18px; border-bottom: 1px solid var(--border-soft); }
+    .checkout-head h2 { margin: 4px 0 0; font-family: var(--font-serif); color: var(--gold-light); }
+    .checkout-head-actions { display: flex; align-items: center; gap: 12px; }
+    .checkout-content { padding: 22px 28px 28px; }
+    .checkout-privacy { margin: 0 0 22px; padding: 12px 14px; color: #dbd5ca; background: #17140f; border: 1px solid var(--border-soft); border-radius: 10px; font-size: 12px; line-height: 1.6; }
+    .checkout-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); gap: 24px; align-items: start; }
+    .checkout-form { display: grid; gap: 14px; }
+    .checkout-form label { display: grid; gap: 7px; color: var(--gold-light); font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+    .checkout-form .luxury-input { width: 100%; }
+    .checkout-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .checkout-summary { padding: 18px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--radius); }
+    .checkout-summary h3 { margin: 0 0 14px; font-family: var(--font-serif); font-size: 24px; color: var(--gold-light); }
+    .checkout-summary-items { display: grid; gap: 12px; max-height: 280px; overflow-y: auto; }
+    .checkout-summary-item { display: flex; justify-content: space-between; gap: 12px; color: var(--text); font-size: 12px; line-height: 1.5; }
+    .checkout-summary-item span:last-child { flex: 0 0 auto; color: var(--gold-light); }
+    .checkout-total { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 14px; }
+    .checkout-total strong { color: var(--gold-light); font-size: 18px; }
+    .checkout-demo-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .checkout-success { padding: 42px 28px 48px; text-align: center; }
+    .checkout-success-mark { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 18px; color: #09090b; background: linear-gradient(135deg, var(--gold-light), var(--gold)); border-radius: 50%; font-size: 32px; }
+    .checkout-success h2 { margin: 6px 0 10px; font-family: var(--font-serif); font-size: clamp(30px, 5vw, 42px); color: var(--gold-light); }
+    .checkout-success p { margin: 0 auto 18px; max-width: 480px; color: var(--muted); }
+    .checkout-order-id { display: inline-block; margin: 0 0 22px; padding: 9px 14px; color: var(--gold-light); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; font-size: 12px; letter-spacing: .08em; }
+    .checkout-success-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .tracking-trigger { white-space: nowrap; }
+    .tracking-dialog { width: min(680px, 100%); max-height: calc(100vh - 36px); overflow-y: auto; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .tracking-content { padding: 22px 28px 28px; }
+    .tracking-demo-note { margin: 0 0 18px; padding: 11px 14px; color: #dbd5ca; background: #17140f; border: 1px solid var(--border-soft); border-radius: 10px; font-size: 12px; line-height: 1.5; }
+    .tracking-order-card { padding: 18px; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--radius); }
+    .tracking-order-top { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+    .tracking-order-top h3 { margin: 3px 0 0; font-family: var(--font-serif); font-size: 23px; color: var(--gold-light); }
+    .tracking-order-id { flex: 0 0 auto; padding: 7px 10px; color: var(--gold-light); border: 1px solid var(--border); border-radius: 999px; font-size: 10px; letter-spacing: .07em; }
+    .tracking-order-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+    .tracking-order-meta span { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+    .tracking-order-meta strong { display: block; margin-top: 4px; color: var(--text); font-size: 12px; }
+    .tracking-current { margin: 20px 0 16px; }
+    .tracking-current span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+    .tracking-current h3 { margin: 4px 0 0; font-family: var(--font-serif); font-size: 28px; color: var(--gold-light); }
+    .tracking-timeline { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+    .tracking-step { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; min-height: 58px; align-items: start; color: var(--muted); }
+    .tracking-step:not(:last-child)::after { position: absolute; top: 21px; bottom: -1px; left: 10px; width: 2px; background: var(--border-soft); content: ""; }
+    .tracking-step.done:not(:last-child)::after { background: var(--gold); }
+    .tracking-step-marker { z-index: 1; display: grid; place-items: center; width: 22px; height: 22px; color: #09090b; background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 50%; font-size: 11px; }
+    .tracking-step.done, .tracking-step.current { color: var(--text); }
+    .tracking-step.done .tracking-step-marker, .tracking-step.current .tracking-step-marker { background: var(--gold); border-color: var(--gold); }
+    .tracking-step.current .tracking-step-marker { box-shadow: 0 0 0 4px var(--gold-dim); }
+    .tracking-step-copy strong { display: block; font-size: 13px; font-weight: 600; }
+    .tracking-step-copy small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+    .tracking-step-time { padding-top: 3px; color: var(--muted); font-size: 10px; text-align: right; white-space: nowrap; }
+    .tracking-controls { display: flex; justify-content: flex-end; margin-top: 14px; }
     button:disabled { cursor: not-allowed; opacity: .58; }
+    @media (max-width: 680px) {
+      .checkout-dialog { max-height: calc(100vh - 20px); }
+      .checkout-head { padding: 18px 18px 14px; }
+      .checkout-head-actions { gap: 8px; }
+      .checkout-head-actions .text-link { font-size: 11px; }
+      .checkout-content { padding: 18px; }
+      .checkout-grid { grid-template-columns: 1fr; gap: 18px; }
+      .checkout-field-grid { grid-template-columns: 1fr; gap: 14px; }
+      .checkout-success { padding: 34px 20px 38px; }
+      .tracking-dialog { max-height: calc(100vh - 20px); }
+      .tracking-content { padding: 18px; }
+      .tracking-order-card { padding: 14px; }
+      .tracking-order-meta { grid-template-columns: 1fr 1fr; }
+      .tracking-step { grid-template-columns: 24px minmax(0, 1fr); }
+      .tracking-step-time { grid-column: 2; padding-top: 0; text-align: left; }
+      .tracking-order-id { max-width: 122px; overflow-wrap: anywhere; text-align: center; }
+      .tracking-trigger .tracking-label { display: none; }
+    }
   </style>
 </head>
 <body>
   <div class="top-marquee">
     <span>ZAYRA HOUSE OF FASHION &amp; BEAUTY • FOUNDED BY PAYAL CHAUHAN • LUXURY &amp; MEDIUM RANGE • READY MEN'S &amp; WOMEN'S OUTFITS</span>
   </div>
-  <div class="preview-notice" role="status">Public preview — browse the collection and add pieces to a local bag. Account access and order placement are unavailable.</div>
+  <div class="preview-notice" role="status">Public preview — browse the collection and try a demo checkout. No real orders, payments, or delivery requests are made.</div>
 
   <header class="navbar" id="navbar">
     <div class="nav-inner">
@@ -51,6 +120,9 @@
         <button class="search-clear hidden" id="clearSearchBtn" title="Clear search" aria-label="Clear search">✕</button>
       </div>
       <div class="nav-actions">
+        <button class="icon-btn tracking-trigger" id="trackDemoOrderBtn" title="Track a sample demo order" aria-label="Track demo order">
+          <span aria-hidden="true">⌖</span><span class="tracking-label">Track Demo</span>
+        </button>
         <button class="icon-btn cart-trigger" id="cartBtn" title="Preview bag" onclick="toggleCart(true)">
           <span>🛍</span><span class="cart-label">Bag</span><span class="badge-count" id="cartBadge">0</span>
         </button>
@@ -147,10 +219,89 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Preview bag">
     <div class="drawer-head"><h3>Your ZAYRA Bag</h3><button class="close-x" id="closeCartBtn" aria-label="Close bag">✕</button></div>
     <div class="drawer-body" id="cartItemsContainer"></div>
-    <div class="drawer-foot"><div class="cart-summary-rows" id="cartSummaryRows"></div><button class="btn-gold full" disabled aria-disabled="true">Checkout unavailable in preview</button><p class="muted-text preview-cart-note">Your bag is saved only in this browser. No order will be placed.</p></div>
+    <div class="drawer-foot"><div class="cart-summary-rows" id="cartSummaryRows"></div><button class="btn-gold full" id="checkoutBtn" disabled>Continue to Checkout</button><p class="muted-text preview-cart-note">Demo checkout only. No payment or real order is created.</p></div>
   </aside>
 
   <div class="modal-backdrop hidden" id="productModal"><div class="modal-card wide" id="productModalContent"></div></div>
+  <div class="modal-backdrop hidden" id="checkoutModal" aria-hidden="true">
+    <section class="checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <header class="checkout-head">
+        <div><span class="eyebrow">A PRIVATE ZAYRA PREVIEW</span><h2 id="checkoutTitle">Delivery Details</h2></div>
+        <div class="checkout-head-actions"><button class="text-link" id="returnToBagBtn">← Back to bag</button><button class="close-x" id="closeCheckoutBtn" aria-label="Close checkout">✕</button></div>
+      </header>
+      <div id="checkoutFormPanel" class="checkout-content">
+        <p class="checkout-privacy">Demo only: these details stay in this page, are never sent or saved, and are cleared when you place the demo order or close checkout. No payment or delivery service is involved.</p>
+        <div class="checkout-grid">
+          <div id="checkoutForm" class="checkout-form" role="form" aria-label="Demo delivery details">
+            <label>Full Name
+              <input class="luxury-input" name="fullName" type="text" autocomplete="off" minlength="2" maxlength="80" pattern=".*\S.*" placeholder="Your full name" required />
+            </label>
+            <label>Mobile Number
+              <input class="luxury-input" name="mobile" type="tel" inputmode="numeric" autocomplete="off" minlength="10" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" title="Enter a 10-digit mobile number starting with 6, 7, 8, or 9" required />
+            </label>
+            <label>House / Street Address
+              <input class="luxury-input" name="address" type="text" autocomplete="off" minlength="5" maxlength="180" pattern=".*\S.*" placeholder="House number, street, locality" required />
+            </label>
+            <div class="checkout-field-grid">
+              <label>City
+                <input class="luxury-input" name="city" type="text" autocomplete="off" minlength="2" maxlength="60" pattern=".*\S.*" placeholder="City" required />
+              </label>
+              <label>State
+                <input class="luxury-input" name="state" type="text" autocomplete="off" minlength="2" maxlength="60" pattern=".*\S.*" placeholder="State" required />
+              </label>
+            </div>
+            <label>PIN Code
+              <input class="luxury-input" name="pin" type="text" inputmode="numeric" autocomplete="off" minlength="6" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit PIN code" title="Enter a 6-digit PIN code" required />
+            </label>
+            <button class="btn-gold full" id="placeDemoOrderBtn" type="button">Place Demo Order</button>
+          </div>
+          <aside class="checkout-summary" aria-live="polite">
+            <h3>Your Order</h3>
+            <div class="checkout-summary-items" id="checkoutSummaryItems"></div>
+            <div class="checkout-total"><span>Total</span><strong id="checkoutTotal">₹0</strong></div>
+            <p class="checkout-demo-note">Preview total only. No charges will be made.</p>
+          </aside>
+        </div>
+      </div>
+      <div id="checkoutSuccess" class="checkout-success hidden" aria-live="polite">
+        <div class="checkout-success-mark" aria-hidden="true">✓</div>
+        <span class="eyebrow">ORDER CONFIRMED • DEMO ONLY</span>
+        <h2>Order Placed Successfully!</h2>
+        <p>Your ZAYRA demo order is complete. This confirmation is for preview purposes only; nothing was saved or sent for delivery.</p>
+        <div class="checkout-order-id" id="demoOrderId"></div>
+        <div class="checkout-success-actions"><button class="btn-gold-outline" id="trackPlacedDemoBtn">Track Demo Delivery</button><button class="btn-gold" id="continueShoppingBtn">Continue Shopping</button></div>
+      </div>
+    </section>
+  </div>
+  <div class="modal-backdrop hidden" id="trackingModal" aria-hidden="true">
+    <section class="tracking-dialog" role="dialog" aria-modal="true" aria-labelledby="trackingTitle">
+      <header class="checkout-head">
+        <div><span class="eyebrow">LIVE PREVIEW SIMULATION</span><h2 id="trackingTitle">Delivery Tracking</h2></div>
+        <button class="close-x" id="closeTrackingBtn" aria-label="Close delivery tracking">✕</button>
+      </header>
+      <div class="tracking-content">
+        <p class="tracking-demo-note">Demo tracking only. Delivery progress is simulated locally and does not reflect a real shipment.</p>
+        <div class="tracking-order-card">
+          <div class="tracking-order-top">
+            <div><span class="eyebrow">ZAYRA DEMO ORDER</span><h3 id="trackingProductName">Loading order…</h3></div>
+            <span class="tracking-order-id" id="trackingOrderId"></span>
+          </div>
+          <div class="tracking-order-meta">
+            <div><span>Order Date</span><strong id="trackingOrderDate"></strong></div>
+            <div><span>Quantity</span><strong id="trackingQuantity"></strong></div>
+            <div><span>Demo Total</span><strong id="trackingTotal"></strong></div>
+          </div>
+        </div>
+        <div class="tracking-current" aria-live="polite">
+          <span>Current status</span><h3 id="trackingCurrentStatus">Order Confirmed</h3>
+        </div>
+        <ol class="tracking-timeline" id="trackingTimeline" aria-label="Demo delivery progress"></ol>
+        <div class="tracking-controls">
+          <button class="btn-gold-outline" id="advanceTrackingBtn">Simulate Next Update</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <footer class="luxury-footer">
     <div class="container footer-grid">
